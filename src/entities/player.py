@@ -8,7 +8,7 @@ class Player(Entity):
         super().__init__(x, y, settings.PLAYER_RADIUS)
         self.rotation = 0
         self.shoot_cooldown = 0
-    
+
     def shoot(self):
         if self.shoot_cooldown > 0:
             return

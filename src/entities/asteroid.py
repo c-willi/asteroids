@@ -6,7 +6,10 @@ from entities.entity import Entity
 class Asteroid(Entity):
     def __init__(self, x, y, radius):
         super().__init__(x, y, radius)
-    
+
+    def get_damage(self):
+        return self.radius
+
     def split(self):
         self.kill()
         if self.radius <= settings.ASTEROID_MIN_RADIUS:
