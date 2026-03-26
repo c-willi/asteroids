@@ -10,7 +10,7 @@ class Asteroid(Entity):
     def split(self):
         self.kill()
         if self.radius <= settings.ASTEROID_MIN_RADIUS:
-            return
+            return 100
         
         split_angle = random.uniform(20, 50)
         v1 = self.velocity.rotate(split_angle)
@@ -21,6 +21,8 @@ class Asteroid(Entity):
         a2 = Asteroid(self.position.x, self.position.y, radius)
         a1.velocity = v1 * 1.2
         a2.velocity = v2 * 1.2
+
+        return 0
 
     def draw(self, screen):
         pygame.draw.circle(screen, "white", self.position, self.radius, settings.LINE_WIDTH)
